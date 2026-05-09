@@ -1,0 +1,19 @@
+version: "3"
+
+services:
+  backend:
+    build: .
+    ports:
+      - "6500:6500"
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
